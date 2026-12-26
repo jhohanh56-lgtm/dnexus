@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://USER.github.io/dnexus/sitemap.xml
+Sitemap: https://jhohanh56-lgtm.github.io/dnexus/sitemap.xml

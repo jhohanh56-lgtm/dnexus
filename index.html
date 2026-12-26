@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>D'Nexus | Servicios Digitales y Académicos en Yanaoca, Cusco</title>
+  <meta name="description" content="D'Nexus ofrece edición audiovisual, diseño gráfico, documentos, tecnología y apoyo académico en Yanaoca, Canas, Cusco. Consulta y solicita por WhatsApp.">
+  <meta name="theme-color" content="#07152e">
+  <meta property="og:title" content="D'Nexus | Servicios Digitales y Académicos">
+  <meta property="og:description" content="Tu aliado en cada proyecto, con calidad, rapidez y compromiso.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/og-banner.svg">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "name": "D'Nexus",
+    "description": "Servicios digitales, académicos, audiovisuales y tecnológicos.",
+    "telephone": "+51905906701",
+    "areaServed": ["Yanaoca", "Canas", "Cusco"],
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Yanaoca",
+      "addressRegion": "Cusco",
+      "addressCountry": "PE"
+    }
+  }
+  </script>
+</head>
+<body>
+  <div class="page-glow" aria-hidden="true"></div>
+  <header class="topbar">
+    <a class="brand" href="#inicio" aria-label="Ir al inicio">
+      <img src="assets/logo.svg" alt="D'Nexus">
+      <span>D'Nexus</span>
+    </a>
+    <button class="menu-toggle" type="button" aria-label="Abrir menú" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="nav-links" aria-label="Navegación principal">
+      <a href="#servicios">Servicios</a>
+      <a href="#paquetes">Paquetes</a>
+      <a href="#solicitar">Solicitar</a>
+      <a href="#faq">Preguntas</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="inicio" class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">Servicios digitales · académicos · audiovisuales · tecnológicos</p>
+        <h1>Tu aliado en cada <span>proyecto</span></h1>
+        <p class="hero-lead">Calidad, rapidez y compromiso para convertir tus ideas en resultados claros y profesionales.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#servicios">Explorar servicios</a>
+          <a class="btn btn-secondary" id="heroWhatsApp" href="#" target="_blank" rel="noopener">Contactar por WhatsApp</a>
+        </div>
+      </div>
+      <div class="hero-card" aria-label="Servicios destacados">
+        <div class="orbit"></div>
+        <div class="service-orbit-item item-one">Diseño</div>
+        <div class="service-orbit-item item-two">Audio</div>
+        <div class="service-orbit-item item-three">Tecnología</div>
+        <div class="hero-logo"><img src="assets/logo.svg" alt="" width="120" height="120"></div>
+      </div>
+    </section>
+
+    <section class="trust-strip" aria-label="Valores del servicio">
+      <div><strong>Atención clara</strong><span>Pedidos organizados</span></div>
+      <div><strong>Entrega flexible</strong><span>Según tu necesidad</span></div>
+      <div><strong>Soporte directo</strong><span>Coordina por WhatsApp</span></div>
+    </section>
+
+    <section id="servicios" class="section">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Catálogo</p>
+          <h2>Servicios diseñados para ayudarte</h2>
+        </div>
+        <label class="search-box">
+          <span class="sr-only">Buscar servicios</span>
+          <input id="serviceSearch" type="search" placeholder="Buscar un servicio...">
+        </label>
+      </div>
+      <div id="categoryFilters" class="filters" aria-label="Filtrar por categoría"></div>
+      <div id="servicesGrid" class="services-grid" aria-live="polite"></div>
+      <p id="noResults" class="no-results" hidden>No encontramos coincidencias. Prueba otro término.</p>
+    </section>
+
+    <section id="paquetes" class="section">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Paquetes</p>
+          <h2>Opciones destacadas</h2>
+        </div>
+      </div>
+      <div class="packages-grid">
+        <article class="package-card">
+          <span class="package-number">01</span>
+          <h3>Edición audiovisual</h3>
+          <p>Desde <strong>S/10</strong></p>
+          <ul><li>Edición básica de video o audio</li><li>Subtítulos o conversión de formato</li><li>Entrega según complejidad</li></ul>
+          <button class="btn btn-secondary package-request" data-service="Paquete de edición audiovisual">Solicitar paquete</button>
+        </article>
+        <article class="package-card featured">
+          <span class="package-number">02</span>
+          <h3>Trabajos académicos y documentos</h3>
+          <p>Desde <strong>S/10</strong></p>
+          <ul><li>Formato y organización</li><li>Apoyo con fichas y presentaciones</li><li>Corrección y orientación educativa</li></ul>
+          <button class="btn btn-primary package-request" data-service="Paquete académico y de documentos">Solicitar paquete</button>
+        </article>
+        <article class="package-card">
+          <span class="package-number">03</span>
+          <h3>Diseño en Canva</h3>
+          <p>Desde <strong>S/8</strong></p>
+          <ul><li>Afiches o piezas digitales</li><li>Plantilla editable según disponibilidad</li><li>Ajustes incluidos acordados previamente</li></ul>
+          <button class="btn btn-secondary package-request" data-service="Paquete de diseño en Canva">Solicitar paquete</button>
+        </article>
+      </div>
+    </section>
+
+    <section id="solicitar" class="section request-section">
+      <div class="request-copy">
+        <p class="eyebrow">Solicitud</p>
+        <h2>Cuéntanos qué necesitas</h2>
+        <p>Completa el formulario y se abrirá WhatsApp con un mensaje organizado para coordinar tu pedido.</p>
+        <div class="privacy-note">
+          <strong>Privacidad</strong>
+          <span>La información se utilizará únicamente para preparar tu solicitud y no se guarda en este sitio web.</span>
+        </div>
+      </div>
+      <form id="requestForm" class="request-form">
+        <div class="form-grid">
+          <label>Nombre completo<input name="name" required autocomplete="name"></label>
+          <label>Categoría<select name="category" id="categorySelect" required></select></label>
+          <label>Servicio solicitado<select name="service" id="serviceSelect" required></select></label>
+          <label>Fecha deseada<input name="date" type="date"></label>
+          <label>Presupuesto aproximado (S/) <input name="budget" type="number" min="0" step="1" placeholder="Opcional"></label>
+          <label>Medio de contacto<select name="contact"><option value="WhatsApp">WhatsApp</option><option value="Llamada">Llamada</option></select></label>
+        </div>
+        <label>Descripción del pedido<textarea name="description" rows="5" required placeholder="Describe el detalle, formato, cantidad o plazo..."></textarea></label>
+        <button class="btn btn-primary" type="submit">Enviar solicitud por WhatsApp</button>
+      </form>
+    </section>
+
+    <section id="faq" class="section">
+      <div class="section-heading">
+        <div><p class="eyebrow">Ayuda</p><h2>Preguntas frecuentes</h2></div>
+      </div>
+      <div class="faq-list">
+        <details><summary>¿Cómo solicito un servicio?</summary><p>Selecciona una categoría y pulsa “Solicitar”, o completa el formulario. Se abrirá WhatsApp con tu pedido organizado.</p></details>
+        <details><summary>¿Cómo se determina el precio?</summary><p>El precio depende de la complejidad, extensión, tiempo de entrega y materiales necesarios. Los montos mostrados son referencias iniciales.</p></details>
+        <details><summary>¿Cuánto tarda una entrega?</summary><p>El plazo se coordina según el servicio y la carga de trabajo. La fecha que indiques es una referencia, no una garantía hasta confirmar disponibilidad.</p></details>
+        <details><summary>¿Cómo envío mis archivos?</summary><p>Después de abrir WhatsApp, adjunta tus archivos desde el botón de clip. Evita compartir información sensible innecesaria.</p></details>
+        <details><summary>¿Qué métodos de pago aceptan?</summary><p>Los métodos disponibles se coordinan directamente por WhatsApp. Esta página no procesa pagos.</p></details>
+      </div>
+    </section>
+
+    <section id="contacto" class="section contact-section">
+      <div>
+        <p class="eyebrow">Contacto</p>
+        <h2>Hablemos de tu proyecto</h2>
+        <p>Yanaoca, Canas, Cusco, Perú</p>
+        <p>WhatsApp: <strong>905906701</strong></p>
+        <p id="hours">Horario: coordinar por WhatsApp</p>
+      </div>
+      <a class="contact-cta" id="contactWhatsApp" href="#" target="_blank" rel="noopener">
+        <span>Escríbenos ahora</span><strong>905906701</strong>
+      </a>
+    </section>
+  </main>
+
+  <footer>
+    <a class="brand" href="#inicio"><img src="assets/logo.svg" alt="" width="44" height="44"><span>D'Nexus</span></a>
+    <p>Servicios digitales y académicos · Yanaoca, Cusco</p>
+    <p>© <span id="year"></span> D'Nexus</p>
+  </footer>
+
+  <a id="floatingWhatsApp" class="floating-whatsapp" href="#" target="_blank" rel="noopener" aria-label="Contactar por WhatsApp">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16.1 3A12.9 12.9 0 0 0 5 22.6L3.2 29l6.6-1.7A13 13 0 1 0 16.1 3Zm7.6 18.3c-.3.9-1.8 1.7-2.5 1.8-.7.1-1.5.2-4.8-.9-4.1-1.4-6.7-5.8-6.9-6.1-.2-.3-1.6-2.2-1.6-4.1s1-2.9 1.4-3.3c.3-.4.7-.5 1-.5h.7c.2 0 .5 0 .8.7.3.8 1.1 2.7 1.2 2.9.1.2.2.4 0 .7-.1.3-.2.5-.4.7l-.6.7c-.2.2-.4.4-.2.8.2.4 1 1.7 2.2 2.7 1.5 1.3 2.8 1.7 3.2 1.9.4.2.6.2.8-.1l1.1-1.3c.3-.3.5-.3.8-.2l2.7 1.3c.3.1.5.2.6.3.1.2.1.9-.2 1.8Z"/></svg>
+  </a>
+  <script src="script.js"></script>
+</body>
+</html>

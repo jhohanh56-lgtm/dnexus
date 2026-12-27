@@ -134,8 +134,9 @@ img { max-width: 100%; }
 .service-card h3 { margin:12px 0 8px; font-size:1.22rem; }
 .service-card p { color:var(--muted); font-size:.9rem; margin:0 0 10px; }
 .service-card .includes { min-height:58px; }
-.service-meta { display:flex; justify-content:space-between; align-items:end; gap:12px; margin-top:auto; padding-top:16px; }
-.service-price { color:var(--cyan); font-weight:800; } .delivery { color:var(--muted); font-size:.78rem; }
+.service-meta { display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:8px 12px; margin-top:auto; padding-top:16px; }
+.service-price { flex:1 1 58%; color:var(--cyan); font-weight:800; overflow-wrap:anywhere; }
+.delivery { flex:0 1 auto; color:var(--muted); font-size:.78rem; text-align:right; }
 .service-card .btn { margin-top:14px; min-height:42px; }
 .no-results { text-align:center; color:var(--muted); padding:30px; }
 @keyframes catalog-enter { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }

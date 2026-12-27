@@ -9,6 +9,15 @@ const categories = [
   "Servicios para docentes y profesionales"
 ];
 
+const categoryDescriptions = [
+  "Video, audio y producción de contenido para tus proyectos.",
+  "Piezas visuales, diseños digitales y presentaciones claras.",
+  "Digitación, conversiones y documentos bien organizados.",
+  "Sitios web, formularios y soluciones tecnológicas prácticas.",
+  "Recursos de estudio, tutorías y apoyo para aprender.",
+  "Materiales educativos y contenido para profesionales."
+];
+
 const services = [
   {name:"Edición de videos",category:categories[0],description:"Edición y montaje básico o avanzado según el material.",price:"Desde S/10",delivery:"Se coordina",includes:"Recorte, orden y ajustes acordados"},
   {name:"Edición de audio",category:categories[0],description:"Mejora y preparación de grabaciones.",price:"Desde S/10",delivery:"Se coordina",includes:"Corte y limpieza básica"},
@@ -28,6 +37,7 @@ const services = [
   {name:"Afiches y pósteres",category:categories[1],description:"Piezas gráficas para eventos o divulgación.",price:"A cotizar",delivery:"Se coordina",includes:"Diseño según orientación"},
   {name:"Invitaciones digitales",category:categories[1],description:"Diseño de invitaciones adaptadas a redes.",price:"A cotizar",delivery:"Se coordina",includes:"Archivo para compartir"},
   {name:"Diagramas y flujogramas",category:categories[1],description:"Representación visual de procesos.",price:"A cotizar",delivery:"Se coordina",includes:"Diseño según requerimiento"},
+  {name:"Catálogos digitales",category:categories[1],description:"Catálogos visuales organizados para compartir.",price:"A cotizar",delivery:"Se coordina",includes:"Diseño según productos"},
 
   {name:"Digitación",category:categories[2],description:"Transcripción escrita de documentos o apuntes.",price:"Desde S/5",delivery:"Se coordina",includes:"Texto digitalizado"},
   {name:"Formato de documentos",category:categories[2],description:"Orden profesional de documentos Word.",price:"Desde S/10",delivery:"Se coordina",includes:"Márgenes, títulos y estructura"},
@@ -42,7 +52,6 @@ const services = [
   {name:"Formularios digitales",category:categories[3],description:"Formularios adaptados a la información requerida.",price:"A cotizar",delivery:"Se coordina",includes:"Implementación básica"},
   {name:"Automatización de tareas",category:categories[3],description:"Scripts sencillos para procesos repetitivos.",price:"A cotizar",delivery:"Se coordina",includes:"Automatización acordada"},
   {name:"Códigos QR",category:categories[3],description:"Creación de códigos QR para enlaces o información.",price:"A cotizar",delivery:"Se coordina",includes:"Código digital"},
-  {name:"Catálogos digitales",category:categories[3],description:"Catálogos organizados para compartir.",price:"A cotizar",delivery:"Se coordina",includes:"Diseño según cantidad"},
   {name:"Soporte básico de software",category:categories[3],description:"Orientación básica para el uso de herramientas.",price:"A cotizar",delivery:"Se coordina",includes:"Resolución dentro del alcance"},
 
   {name:"Digitalización de apuntes",category:categories[4],description:"Conversión organizada de apuntes a formato digital.",price:"A cotizar",delivery:"Se coordina",includes:"Documento final editable"},
@@ -59,7 +68,6 @@ const services = [
   {name:"Presentaciones para docentes",category:categories[5],description:"Presentaciones para clases y exposiciones.",price:"Desde S/12",delivery:"Se coordina",includes:"Diseño y organización"},
   {name:"Edición de clases grabadas",category:categories[5],description:"Edición audiovisual de material grabado.",price:"A cotizar",delivery:"Se coordina",includes:"Edición según necesidad"},
   {name:"Material publicitario",category:categories[5],description:"Diseño de piezas promocionales digitales.",price:"A cotizar",delivery:"Se coordina",includes:"Diseño y formato final"},
-  {name:"Catálogos digitales",category:categories[5],description:"Catálogos visuales organizados.",price:"A cotizar",delivery:"Se coordina",includes:"Diseño según productos"},
   {name:"Diseño de menús",category:categories[5],description:"Menús digitales o imprimibles.",price:"A cotizar",delivery:"Se coordina",includes:"Diseño y ajustes acordados"},
   {name:"Edición de fotos de productos",category:categories[5],description:"Preparación básica de imágenes.",price:"A cotizar",delivery:"Se coordina",includes:"Ajustes acordados"},
   {name:"Gestión básica de contenido",category:categories[5],description:"Organización de publicaciones y archivos.",price:"A cotizar",delivery:"Se coordina",includes:"Plan básico acordado"},
@@ -70,17 +78,17 @@ function createWhatsAppUrl(message) {
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
 }
 
-function requestService(serviceName) {
+function requestService(serviceName, category = "") {
   const serviceSelect = document.getElementById("serviceSelect");
   const categorySelect = document.getElementById("categorySelect");
-  const found = services.find(item => item.name === serviceName);
+  const found = services.find(item => item.name === serviceName && (!category || item.category === category));
   if (found) {
     categorySelect.value = found.category;
     updateServiceOptions(found.category);
     serviceSelect.value = found.name;
   } else {
-    categorySelect.value = "";
-    updateServiceOptions("");
+    categorySelect.value = category;
+    updateServiceOptions(category);
     const packageOption = document.createElement("option");
     packageOption.value = serviceName;
     packageOption.textContent = serviceName;
@@ -100,13 +108,12 @@ function renderServices(category = "Todos", query = "") {
   const grid = document.getElementById("servicesGrid");
   const normalizedQuery = query.trim().toLowerCase();
   const filtered = services.filter(item => {
-    const categoryMatches = category === "Todos" || item.category === category;
-    const queryMatches = !normalizedQuery || `${item.name} ${item.description} ${item.category}`.toLowerCase().includes(normalizedQuery);
-    return categoryMatches && queryMatches;
+      const queryMatches = !normalizedQuery || `${item.name} ${item.description}`.toLowerCase().includes(normalizedQuery);
+      return item.category === category && queryMatches;
   });
   grid.innerHTML = filtered.map(item => `
     <article class="service-card">
-      <span class="service-category">${item.category}</span>
+        <span class="service-category">Servicio</span>
       <h3>${item.name}</h3>
       <p>${item.description}</p>
       <p class="includes"><strong>Incluye:</strong> ${item.includes}</p>
@@ -114,10 +121,51 @@ function renderServices(category = "Todos", query = "") {
         <span class="service-price">${item.price}</span>
         <span class="delivery">Entrega: ${item.delivery}</span>
       </div>
-      <button class="btn btn-secondary" type="button" data-request="${item.name}">Solicitar</button>
+        <button class="btn btn-secondary" type="button" data-request="${item.name}" data-category="${item.category}">Solicitar este servicio</button>
     </article>
   `).join("");
+    document.getElementById("serviceCount").textContent = `${filtered.length} ${filtered.length === 1 ? "servicio disponible" : "servicios disponibles"}`;
   document.getElementById("noResults").hidden = filtered.length !== 0;
+}
+
+function categorySlug(category) {
+    return category.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+}
+
+function renderCategoryOverview() {
+    const overview = document.getElementById("categoryOverview");
+    overview.innerHTML = categories.map((category, index) => {
+      const count = services.filter(item => item.category === category).length;
+      return `
+        <a class="category-card" href="#categoria/${categorySlug(category)}">
+          <span class="category-number">${String(index + 1).padStart(2, "0")}</span>
+          <h3>${category}</h3>
+          <p>${categoryDescriptions[index]}</p>
+          <span class="category-card-footer">${count} ${count === 1 ? "servicio" : "servicios"} <span aria-hidden="true">→</span></span>
+        </a>
+      `;
+    }).join("");
+}
+
+function renderCatalogRoute() {
+    const route = window.location.hash.match(/^#categoria\/([a-z0-9-]+)$/);
+    const category = route && categories.find(item => categorySlug(item) === route[1]);
+    const overview = document.getElementById("categoryOverview");
+    const categoryView = document.getElementById("categoryView");
+
+    if (!category) {
+      overview.hidden = false;
+      categoryView.hidden = true;
+      document.getElementById("serviceSearch").value = "";
+      return;
+    }
+
+    overview.hidden = true;
+    categoryView.hidden = false;
+    document.getElementById("categoryTitle").textContent = category;
+    document.getElementById("categoryDescription").textContent = categoryDescriptions[categories.indexOf(category)];
+    document.getElementById("serviceSearch").value = "";
+    renderServices(category);
 }
 
 function init() {
@@ -127,32 +175,25 @@ function init() {
     document.getElementById(id).href = createWhatsAppUrl(intro);
   });
 
-  const filters = document.getElementById("categoryFilters");
-  filters.innerHTML = ["Todos",...categories].map((category,index) =>
-    `<button class="filter-btn ${index===0?"active":""}" type="button" data-category="${category}">${category==="Todos"?"Todos":category}</button>`
-  ).join("");
-
   const categorySelect = document.getElementById("categorySelect");
   categorySelect.innerHTML = `<option value="">Selecciona una categoría</option>` + categories.map(item => `<option value="${item}">${item}</option>`).join("");
   updateServiceOptions("");
-  renderServices();
-
-  filters.addEventListener("click", event => {
-    const button = event.target.closest("[data-category]");
-    if (!button) return;
-    filters.querySelectorAll(".filter-btn").forEach(item => item.classList.remove("active"));
-    button.classList.add("active");
-    renderServices(button.dataset.category, document.getElementById("serviceSearch").value);
+  renderCategoryOverview();
+  renderCatalogRoute();
+  window.addEventListener("hashchange", renderCatalogRoute);
+  document.getElementById("backToCategories").addEventListener("click", () => {
+    window.location.hash = "servicios";
   });
   document.getElementById("serviceSearch").addEventListener("input", event => {
-    const active = filters.querySelector(".filter-btn.active")?.dataset.category || "Todos";
-    renderServices(active,event.target.value);
+    const route = window.location.hash.match(/^#categoria\/([a-z0-9-]+)$/);
+    const category = route && categories.find(item => categorySlug(item) === route[1]);
+    if (category) renderServices(category, event.target.value);
   });
   document.getElementById("servicesGrid").addEventListener("click", event => {
     const button = event.target.closest("[data-request]");
-    if (button) requestService(button.dataset.request);
+    if (button) requestService(button.dataset.request, button.dataset.category);
   });
-  document.querySelectorAll(".package-request").forEach(button => button.addEventListener("click", () => requestService(button.dataset.service)));
+  document.querySelectorAll(".package-request").forEach(button => button.addEventListener("click", () => requestService(button.dataset.service, button.dataset.category)));
   categorySelect.addEventListener("change", event => updateServiceOptions(event.target.value));
 
   document.getElementById("requestForm").addEventListener("submit", event => {

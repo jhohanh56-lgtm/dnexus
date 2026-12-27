@@ -24,6 +24,10 @@ Luego abre `http://localhost:8080`.
 - Los textos principales están en `index.html`.
 - Los servicios, categorías, precios, descripciones y tiempos están centralizados en `script.js`.
 
+## Organizar el catálogo
+
+La página principal muestra las categorías. Al elegir una, se abre su catálogo con búsqueda, precios y botones para solicitar cada servicio. Los títulos y el orden de las categorías están en `categories` y sus descripciones en `categoryDescriptions`, en `script.js`; ambos arreglos deben conservar el mismo orden.
+
 ## Modificar precios
 
 Busca el servicio dentro del arreglo `services` en `script.js` y cambia su propiedad `price`.
@@ -37,6 +41,8 @@ Agrega un objeto al arreglo `services` en `script.js`:
 ```javascript
 {name:"Nombre",category:categories[0],description:"Descripción",price:"A cotizar",delivery:"Se coordina",includes:"Qué incluye"}
 ```
+
+Asigna cada servicio a una sola categoría para evitar que aparezca duplicado o que una solicitud seleccione una categoría distinta.
 
 ## Cambiar imágenes
 

@@ -14,6 +14,10 @@ const WHATSAPP_NUMBER = "51905906701";
 
 Edita el texto con id `hours` en `index.html`.
 
+## Cambiar categorías y servicios
+
+La portada muestra las categorías disponibles. Al pulsar una, se abre su lista de servicios. En `script.js`, cambia el título correspondiente en el arreglo `categories` y su descripción en la misma posición de `categoryDescriptions`. Para mover o agregar un servicio, usa ese título mediante `category: categories[n]` en el arreglo `services`. Mantén cada servicio en una sola categoría.
+
 ## Cambiar redes sociales
 
 Cuando tengas enlaces confirmados, agrégalos al pie o a la sección de contacto en `index.html`.
